@@ -6,6 +6,7 @@ from asteroid import Asteroid
 from asteroidfield import AsteroidField
 from logger import log_event
 import sys
+from shot import Shot
 def main():
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
@@ -18,6 +19,9 @@ def main():
     asteroids = pygame.sprite.Group()
     Asteroid.containers = (asteroids, updatable, drawable) 
     AsteroidField.containers = updatable
+    shots = pygame.sprite.Group()
+    Shot.containers = (shots,updatable, drawable)
+
     asteroids_field = AsteroidField()
     
     player =Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
